@@ -1,30 +1,48 @@
-<!-- @extend('layout.app')
-@section('title', 'Data Laporan')
+@extends('layouts.app')
 
 @section('content')
-<h1 class="h4 mb-3">Data Laporan Fasilitas Kota</h1>
-<div class="card shadow-sm">
-    <div class="card-body">
-        <p class="mb-0">Data Laporan akan terhubung ke database pada pertemuan berikutnya.</p>
+<div class="container py-4">
+    <h2>Daftar Laporan</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead>
+                <tr>
+                    <th>Judul</th>
+                    <th>Kategori</th>
+                    <th>Pelapor</th>
+                    <th>Lokasi</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse ($reports as $report)
+                <tr>
+                    <td>{{ $report->title }}</td>
+                    <td>{{ $report->category?->name ?? '-' }}</td>
+                    <td>{{ $report->user?->name ?? '-' }}</td>
+                    <td>{{ $report->location ?? '-' }}</td>
+                    <td>
+                        @if ($report->status === 'pending')
+                            <span class="badge text-bg-warning">Menunggu</span>
+                        @elseif ($report->status === 'process')
+                            <span class="badge text-bg-info">Diproses</span>
+                        @elseif ($report->status === 'done')
+                            <span class="badge text-bg-success">Selesai</span>
+                        @else
+                            <span class="badge text-bg-secondary">{{ $report->status }}</span>
+                        @endif
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="5" class="text-center">Belum ada laporan.</td>
+                </tr>
+            @endforelse
+            </tbody>
+        </table>
     </div>
+
+    {{ $reports->links() }}
 </div>
-@endsection -->
-<h1 class="h4 mb-3">{{ $judul }}</h1>
-<table class="table table-bordered bg-white">
-    <thead>
-        <tr>
-            <th>NO</th>
-            <th>Fasilitas</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach ($laporan as $item)
-        <tr>
-            <td>{{ $loop->iteration }}</td>
-            <td>{{ $item['fasilitas'] }}</td>
-            <td>{{ $item['status'] }}</td>
-        </tr>
-        @endforeach
-    </tbody>
-</table> 
+@endsection
