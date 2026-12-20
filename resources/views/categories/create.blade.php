@@ -4,7 +4,7 @@
 <div class="container py-4">
     <h2>Tambah Kategori</h2>
 
-    <form action="{{ route('categories.store') }}"
+    <form action="{{ route('admin.kategori.store') }}"
           method="POST">
         @csrf
 
@@ -30,7 +30,7 @@
         </div>
 
         <button class="btn btn-primary">Simpan</button>
-        <a href="{{ route('categories.index') }}"
+        <a href="{{ route('admin.kategori.index') }}"
            class="btn btn-secondary">Kembali</a>
     </form>
 </div>

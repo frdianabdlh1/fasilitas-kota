@@ -23,13 +23,11 @@ class CategoryController extends Controller
         return view('categories.index', compact('categories', 'search'));
     }
 
-    // CREATE: tampilkan form tambah
     public function create()
     {
         return view('categories.create');
     }
 
-    // CREATE: validasi lalu simpan
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -40,11 +38,10 @@ class CategoryController extends Controller
         Category::create($validated);
 
         return redirect()
-            ->route('categories.index')
+            ->route('admin.kategori.index')
             ->with('success', 'Kategori berhasil ditambahkan.');
     }
 
-    // DETAIL: tampilkan satu record
     public function show(string $category)
     {
         $item = Category::findOrFail($category);
@@ -54,7 +51,6 @@ class CategoryController extends Controller
         ]);
     }
 
-    // EDIT: tampilkan form dengan data lama
     public function edit(string $category)
     {
         $item = Category::findOrFail($category);
@@ -64,7 +60,6 @@ class CategoryController extends Controller
         ]);
     }
 
-    // UPDATE: validasi lalu simpan perubahan
     public function update(Request $request, string $category)
     {
         $category = Category::findOrFail($category);
@@ -77,18 +72,17 @@ class CategoryController extends Controller
         $category->update($validated);
 
         return redirect()
-            ->route('categories.index')
+            ->route('admin.kategori.index')
             ->with('success', 'Kategori berhasil diperbarui.');
     }
 
-    // DELETE: hapus record
     public function destroy(string $category)
     {
         $category = Category::findOrFail($category);
         $category->delete();
 
         return redirect()
-            ->route('categories.index')
+            ->route('admin.kategori.index')
             ->with('success', 'Kategori berhasil dihapus.');
     }
 }

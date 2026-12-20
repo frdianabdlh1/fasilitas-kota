@@ -8,12 +8,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Report extends Model
 {
     protected $fillable = [
-        'user_id',
-        'category_id',
         'title',
         'description',
-        'location',
+        'category_id',
+        'user_id',
         'status',
+        'location',
+        'photo',
     ];
 
     public function user(): BelongsTo
@@ -24,5 +25,12 @@ class Report extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function getPhotoUrlAttribute(): string
+    {
+        return $this->photo
+            ? asset('storage/' . $this->photo)
+            : asset('images/no-image.svg');
     }
 }
